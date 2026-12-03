@@ -28,6 +28,7 @@ jobs:
       - name: upload artifact
         uses: actions/upload-artifact@v4
         with:
+          name: dist-file
           path: |
             dist
             package.json
@@ -35,5 +36,11 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - name: Get artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: dist-file
+      - name: output artifact
+        run: ls -al
       - name: Deploy
         run: echo "Deploying..."
