@@ -47,5 +47,7 @@ jobs:
           name: dist-file
       - name: output artifact
         run: ls -al
+      - name: output file
+        run: echo "${{ needs.build.outputs.script-file }}"
       - name: Deploy
         run: echo "Deploying..."
